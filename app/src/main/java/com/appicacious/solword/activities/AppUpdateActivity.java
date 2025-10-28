@@ -14,6 +14,8 @@ import androidx.annotation.Nullable;
 import com.appicacious.solword.R;
 import com.appicacious.solword.fragments.BaseFragment;
 import com.google.android.material.snackbar.Snackbar;
+
+// ✅ Updated app-update library imports (new)
 import com.google.android.play.core.appupdate.AppUpdateInfo;
 import com.google.android.play.core.appupdate.AppUpdateManager;
 import com.google.android.play.core.appupdate.AppUpdateManagerFactory;
@@ -22,7 +24,9 @@ import com.google.android.play.core.install.InstallStateUpdatedListener;
 import com.google.android.play.core.install.model.ActivityResult;
 import com.google.android.play.core.install.model.InstallStatus;
 import com.google.android.play.core.install.model.UpdateAvailability;
-import com.google.android.gms.tasks.OnSuccessListener;
+
+// ✅ Task classes now come from Google Play Services Tasks
+//import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.gms.tasks.Task;
 
 public abstract class AppUpdateActivity extends NetworkActivity
@@ -51,20 +55,17 @@ public abstract class AppUpdateActivity extends NetworkActivity
         Task<AppUpdateInfo> appUpdateInfoTask = appUpdateManager.getAppUpdateInfo();
 
         // Checks that the platform will allow the specified type of update.
-        appUpdateInfoTask.addOnSuccessListener(new OnSuccessListener<AppUpdateInfo>() {
-            @Override
-            public void onSuccess(AppUpdateInfo info) {
-                Log.i(TAG, "onSuccess: called");
-                appUpdateInfo = info;
-                if ((appUpdateInfo.updateAvailability() == UpdateAvailability.UPDATE_AVAILABLE
-                        // For a flexible update, use AppUpdateType.FLEXIBLE
-                        && appUpdateInfo.isUpdateTypeAllowed(FLEXIBLE))) {
-                    // Register listener to monitor install state
-                    if (appUpdateManager != null)
-                        appUpdateManager.registerListener(AppUpdateActivity.this);
-                    // Request the update.
-                    requestAppUpdate();
-                }
+        appUpdateInfoTask.addOnSuccessListener(info -> {
+            Log.i(TAG, "onSuccess: called");
+            appUpdateInfo = info;
+            if ((appUpdateInfo.updateAvailability() == UpdateAvailability.UPDATE_AVAILABLE
+                    // For a flexible update, use AppUpdateType.FLEXIBLE
+                    && appUpdateInfo.isUpdateTypeAllowed(FLEXIBLE))) {
+                // Register listener to monitor install state
+                if (appUpdateManager != null)
+                    appUpdateManager.registerListener(AppUpdateActivity.this);
+                // Request the update.
+                requestAppUpdate();
             }
         });
         appUpdateInfoTask.addOnFailureListener(e -> {
