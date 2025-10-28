@@ -4,6 +4,7 @@ import static com.appicacious.solword.constants.Constants.TAG_NAV;
 
 import android.os.Bundle;
 import android.os.Handler;
+import android.os.Looper;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -125,7 +126,7 @@ public class SplashFragment extends BaseFragment {
     public void onResume() {
         super.onResume();
         destroyHandler(splashHandler);
-        splashHandler = new Handler();
+        splashHandler = new Handler(Looper.getMainLooper());
         splashHandler.postDelayed(this::initialiseApp, Constants.SPLASH_DELAY);
     }
 
