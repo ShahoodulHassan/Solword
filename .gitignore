@@ -16,3 +16,5 @@ local.properties
 /.idea/vcs.xml
 /.idea/appInsightsSettings.xml
 /.idea/AndroidProjectSystem.xml
+/.idea/deviceManager.xml
+/.idea/studiobot.xml

@@ -2,13 +2,15 @@
 
 buildscript {
     ext {
+        kotlin_version = '1.8.22'
         nav_version = "2.7.7"
-        coroutines_version = "1.6.0"
+        coroutines_version = "1.8.1"
     }
 
     dependencies {
         classpath "com.android.tools.build:gradle:8.4.2"
         classpath 'com.google.gms:google-services:4.4.3'
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
         classpath "androidx.navigation:navigation-safe-args-gradle-plugin:$nav_version"
     }
 }
